@@ -1,0 +1,18 @@
+services:
+  gallery-backend:
+    image: ghcr.io/timcixo/gallery-backend:latest
+    container_name: gallery-backend
+    restart: unless-stopped
+    volumes:
+      - /DATA/AppData/gallery/App_Data:/app/App_Data
+    expose:
+      - "5000"
+
+  gallery-frontend:
+    image: ghcr.io/timcixo/gallery-frontend:latest
+    container_name: gallery-frontend
+    restart: unless-stopped
+    depends_on:
+      - gallery-backend
+    ports:
+      - "8095:80"

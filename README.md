@@ -14,6 +14,7 @@ Gallery - локальний full-stack застосунок для керува
 - Зберігання медіа: `GalleryApp/backend/App_Data/Media`
 - Генерація прев'ю: `ffmpeg`
 - Локальний запуск: `run-app.py`
+- Production/ZimaOS запуск: Docker Compose + nginx на порті `8095`
 
 ## Структура репозиторію
 
@@ -24,6 +25,8 @@ Gallery/
 |   |-- backend/        # API, SQLite, медіафайли та runtime-дані
 |   |-- frontend/       # React/Vite-клієнт
 |   `-- native/         # локальні native-артефакти
+|-- docker-compose.zima.yml          # production build для Docker/ZimaOS
+|-- docker-compose.zima.images.yml   # production запуск з GHCR images
 |-- App_Data/           # опціональні runtime-дані в корені
 |-- tmp/                # тимчасові локальні артефакти
 |-- Gallery.sln         # .NET solution для backend
@@ -53,6 +56,14 @@ python3 run-app.py --mode network
 python3 run-app.py --mode machine --open-url false
 ```
 
+### Production/ZimaOS через Docker Compose
+
+```bash
+docker compose -f docker-compose.zima.yml up --build
+```
+
+Production frontend доступний на `http://localhost:8095`, а на ZimaOS - `http://<zima-ip>:8095`. Runtime-дані backend зберігаються у `/DATA/AppData/gallery/App_Data`; видалення цієї директорії видаляє SQLite-базу, медіафайли, preview cache і model cache.
+
 ## Вимоги
 
 - .NET SDK 9
@@ -65,6 +76,8 @@ python3 run-app.py --mode machine --open-url false
 - Frontend: `http://localhost:5173`
 - Backend: `http://localhost:5000`
 - Медіафайли: `http://localhost:5000/media/...`
+- Production/ZimaOS frontend: `http://localhost:8095`
+- Production health через nginx: `http://localhost:8095/api/health`
 
 ## Ключовий функціонал
 
@@ -87,9 +100,11 @@ python3 run-app.py --mode machine --open-url false
 - Backend API: [Docs/Backend/API.md](Docs/Backend/API.md)
 - Backend-модулі: [Docs/Backend/Modules.md](Docs/Backend/Modules.md)
 - Runtime і storage backend: [Docs/Backend/Runtime-and-Storage.md](Docs/Backend/Runtime-and-Storage.md)
+- ZimaOS deployment: [Docs/Deployment/ZimaOS.md](Docs/Deployment/ZimaOS.md)
 
 ## Нотатки
 
 - SQLite-база лежить у `GalleryApp/backend/App_Data/gallery.db`.
 - Медіафайли лежать у `GalleryApp/backend/App_Data/Media`.
 - Для `network` mode потрібно відкрити порти `5000` і `5173` у firewall.
+- Production Compose не використовує `run-app.py`, `npm run dev` або `dotnet run`; frontend збирається у статичні файли і віддається nginx.

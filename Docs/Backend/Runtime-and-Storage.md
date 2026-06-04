@@ -2,13 +2,16 @@
 
 ## Runtime Paths
 
-All key runtime paths are created relative to `GalleryApp/backend`.
+For local development, all key runtime paths are created relative to `GalleryApp/backend`.
 
 - SQLite database: `App_Data/gallery.db`
 - media root: `App_Data/Media`
 - preview cache: `App_Data/PreviewCache`
+- model cache: `App_Data/Models`
 
 `Program.cs` creates these directories on startup if they do not exist.
+
+In the production Docker/ZimaOS path, the backend content root is `/app`, so these same paths live under `/app/App_Data`. `docker-compose.zima.yml` bind-mounts `/DATA/AppData/gallery/App_Data` to `/app/App_Data` to persist the SQLite database, media files, preview cache, and ONNX model cache across container recreation.
 
 ## Static File Serving
 
@@ -100,10 +103,14 @@ It:
 
 - backend local URL is `http://localhost:5000`
 - frontend local URL is `http://localhost:5173`
+- production frontend URL is `http://localhost:8095` locally or `http://<zima-ip>:8095` on ZimaOS
+- production nginx proxies `/api/` and `/media/` to backend port `5000`
 - `ffmpeg` must be available for video and GIF preview workflows
 
 ## Operational Notes
 
 - In local network mode you need firewall access for ports `5000` and `5173`.
+- In production/ZimaOS mode you need firewall access for port `8095`.
 - Preview generation and browser-safe view logic are separate concerns.
 - Media metadata and physical files are intentionally split between SQLite and file storage.
+- Deleting the production bind mount at `/DATA/AppData/gallery/App_Data` deletes persistent application data.

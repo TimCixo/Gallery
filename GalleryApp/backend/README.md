@@ -15,6 +15,7 @@ Backend Gallery - це ASP.NET Core Minimal API застосунок, який �
 - SQLite
 - SixLabors.ImageSharp
 - `ffmpeg` для генерації прев'ю відео й GIF
+- Docker runtime image installs `ffmpeg` and `curl` for production/ZimaOS deployment
 
 ## Точка входу
 
@@ -27,6 +28,14 @@ Backend Gallery - це ASP.NET Core Minimal API застосунок, який �
 ```bash
 dotnet run --urls http://localhost:5000
 ```
+
+Production/ZimaOS запуск відбувається з кореня репозиторію через Docker Compose:
+
+```bash
+docker compose -f docker-compose.zima.yml up --build
+```
+
+У цьому режимі backend запускається як published .NET 9 app у контейнері, слухає `http://0.0.0.0:5000`, а `/app/App_Data` монтується на host path `/DATA/AppData/gallery/App_Data`.
 
 ## Ключові директорії
 
@@ -88,6 +97,7 @@ backend/
 - Backend API: [../../Docs/Backend/API.md](../../Docs/Backend/API.md)
 - Backend-модулі: [../../Docs/Backend/Modules.md](../../Docs/Backend/Modules.md)
 - Runtime і storage backend: [../../Docs/Backend/Runtime-and-Storage.md](../../Docs/Backend/Runtime-and-Storage.md)
+- ZimaOS deployment: [../../Docs/Deployment/ZimaOS.md](../../Docs/Deployment/ZimaOS.md)
 - Frontend: [../frontend/README.md](../frontend/README.md)
 ## Collection Media Ordering
 

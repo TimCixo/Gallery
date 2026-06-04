@@ -1,0 +1,12 @@
+.git
+.gitignore
+**/bin
+**/obj
+**/node_modules
+**/dist
+tmp
+App_Data
+GalleryApp/backend/App_Data
+GalleryApp/frontend/node_modules
+*.log
+.env
