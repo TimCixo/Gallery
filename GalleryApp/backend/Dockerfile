@@ -24,7 +24,7 @@ ENV ASPNETCORE_ENVIRONMENT=Production
 COPY --from=build /app/publish ./
 
 EXPOSE 5000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
     CMD curl --fail http://localhost:5000/api/health || exit 1
 
 ENTRYPOINT ["dotnet", "GalleryApp.Api.dll"]

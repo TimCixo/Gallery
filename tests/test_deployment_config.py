@@ -21,6 +21,7 @@ class DeploymentConfigTests(unittest.TestCase):
         self.assertIn("ENV ASPNETCORE_URLS=http://0.0.0.0:5000", dockerfile)
         self.assertIn("ENV ASPNETCORE_ENVIRONMENT=Production", dockerfile)
         self.assertIn("HEALTHCHECK", dockerfile)
+        self.assertIn("--start-period=60s", dockerfile)
         self.assertIn("http://localhost:5000/api/health", dockerfile)
         self.assertIn('ENTRYPOINT ["dotnet", "GalleryApp.Api.dll"]', dockerfile)
 
@@ -61,6 +62,13 @@ class DeploymentConfigTests(unittest.TestCase):
         self.assertIn("dockerfile: GalleryApp/frontend/Dockerfile", build_compose)
         self.assertIn("image: ghcr.io/timcixo/gallery-backend:latest", image_compose)
         self.assertIn("image: ghcr.io/timcixo/gallery-frontend:latest", image_compose)
+
+    def test_docker_workflow_validates_pull_requests_without_publishing_images(self) -> None:
+        workflow = read_text(".github/workflows/docker.yml")
+
+        self.assertIn("pull_request:", workflow)
+        self.assertIn("if: github.event_name == 'push' && github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}", workflow)
 
 
 if __name__ == "__main__":
