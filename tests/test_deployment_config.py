@@ -67,8 +67,16 @@ class DeploymentConfigTests(unittest.TestCase):
         workflow = read_text(".github/workflows/docker.yml")
 
         self.assertIn("pull_request:", workflow)
+        self.assertIn("docker compose -f docker-compose.zima.yml config", workflow)
+        self.assertIn("docker compose -f docker-compose.zima.images.yml config", workflow)
         self.assertIn("if: github.event_name == 'push' && github.ref == 'refs/heads/main'", workflow)
         self.assertIn("push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}", workflow)
+
+    def test_zimaos_docs_call_out_ghcr_image_access(self) -> None:
+        docs = read_text("Docs/Deployment/ZimaOS.md")
+
+        self.assertIn("GHCR packages must be public or otherwise accessible", docs)
+        self.assertIn("log in to GHCR on the ZimaOS host", docs)
 
 
 if __name__ == "__main__":

@@ -49,6 +49,8 @@ The nginx frontend proxies `/api/` and `/media/` to the backend container. Front
 
 The build-based compose file is useful when ZimaOS has access to the repository source. If you prefer prebuilt GHCR images, use `docker-compose.zima.images.yml` after the images are published.
 
+For unauthenticated ZimaOS pulls, the GHCR packages must be public or otherwise accessible to the host. If the packages are private, log in to GHCR on the ZimaOS host before starting `docker-compose.zima.images.yml`.
+
 ## Update
 
 For source builds:
